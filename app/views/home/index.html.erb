@@ -1,0 +1,315 @@
+<% content_for :title, "Sistema de Apólices" %>
+
+<div class="container-fluid">
+  <!-- Hero Section - Compact -->
+  <div class="row align-items-center min-vh-75" style="background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);">
+    <div class="col-lg-6">
+      <div class="px-4 py-4">
+        <h1 class="display-5 fw-bold text-primary mb-3">
+          Sistema de Apólices
+        </h1>
+        <p class="lead text-muted mb-4 fs-6">
+          Gerencie suas apólices de seguro de forma simples, segura e eficiente. 
+          Controle total sobre suas operações com interface intuitiva e moderna.
+        </p>
+        
+        <div class="d-flex gap-3 flex-wrap">
+          <%= link_to new_user_session_path, class: "btn btn-primary btn-lg" do %>
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            Entrar no Sistema
+          <% end %>
+          <%= link_to new_user_registration_path, class: "btn btn-outline-primary btn-lg" do %>
+            <i class="bi bi-person-plus me-2"></i>
+            Criar Conta
+          <% end %>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-6">
+      <div class="text-center">
+        <div class="position-relative">
+          <div class="hero-card d-inline-block position-relative" style="transform: rotate(-3deg);">
+            <div class="hero-icon bg-primary mb-2">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h6 class="fw-bold text-primary">Segurança Total</h6>
+            <small class="text-muted">Proteção avançada</small>
+          </div>
+          
+          <div class="hero-card d-inline-block position-absolute" style="top: 15px; right: 15px; transform: rotate(3deg);">
+            <div class="hero-icon bg-success mb-2">
+              <i class="bi bi-graph-up"></i>
+            </div>
+            <h6 class="fw-bold text-success">Gestão Eficiente</h6>
+            <small class="text-muted">Controle completo</small>
+          </div>
+          
+          <div class="hero-card d-inline-block position-absolute" style="bottom: 15px; left: 15px; transform: rotate(-2deg);">
+            <div class="hero-icon bg-warning mb-2">
+              <i class="bi bi-people"></i>
+            </div>
+            <h6 class="fw-bold text-warning">Multi-usuário</h6>
+            <small class="text-muted">Acesso diferenciado</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section - Compact -->
+  <div class="row py-4">
+    <div class="col-12">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold text-dark mb-2">Por que escolher nosso sistema?</h2>
+        <p class="text-muted fs-6">Recursos avançados para gestão profissional de apólices</p>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+      <div class="feature-card">
+        <div class="feature-icon bg-primary mb-3">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <h5 class="fw-bold text-dark mb-2">Segurança Avançada</h5>
+        <p class="text-muted fs-7 mb-3">
+          Sistema seguro com controle de acesso baseado em papéis, 
+          criptografia de dados e auditoria completa.
+        </p>
+        <ul class="feature-list">
+          <li><i class="bi bi-check-circle text-success me-2"></i>Controle de acesso por papéis</li>
+          <li><i class="bi bi-check-circle text-success me-2"></i>Criptografia de dados</li>
+          <li><i class="bi bi-check-circle text-success me-2"></i>Auditoria completa</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+      <div class="feature-card">
+        <div class="feature-icon bg-success mb-3">
+          <i class="bi bi-graph-up"></i>
+        </div>
+        <h5 class="fw-bold text-dark mb-2">Gestão Eficiente</h5>
+        <p class="text-muted fs-7 mb-3">
+          Gerencie apólices com facilidade através de interface intuitiva, 
+          relatórios detalhados e controle total.
+        </p>
+        <ul class="feature-list">
+          <li><i class="bi bi-check-circle text-success me-2"></i>Interface intuitiva</li>
+          <li><i class="bi bi-check-circle text-success me-2"></i>Relatórios detalhados</li>
+          <li><i class="bi bi-check-circle text-success me-2"></i>Controle total</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+      <div class="feature-card">
+        <div class="feature-icon bg-warning mb-3">
+          <i class="bi bi-people"></i>
+        </div>
+        <h5 class="fw-bold text-dark mb-2">Multi-usuário</h5>
+        <p class="text-muted fs-7 mb-3">
+          Diferentes níveis de acesso para diferentes necessidades. 
+          Administradores, operadores e clientes com permissões específicas.
+        </p>
+        <ul class="feature-list">
+          <li><i class="bi bi-check-circle text-success me-2"></i>Níveis de acesso</li>
+          <li><i class="bi bi-check-circle text-success me-2"></i>Permissões específicas</li>
+          <li><i class="bi bi-check-circle text-success me-2"></i>Gestão de usuários</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Section - Compact -->
+  <div class="row py-4" style="background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);">
+    <div class="col-12">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold text-dark mb-2">Números que impressionam</h2>
+        <p class="text-muted fs-6">Sistema robusto e confiável</p>
+      </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+      <div class="text-center">
+        <div class="stats-icon-compact bg-primary mx-auto mb-2">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <h4 class="fw-bold text-primary mb-1">99.9%</h4>
+        <p class="text-muted mb-0 fs-7">Uptime</p>
+      </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+      <div class="text-center">
+        <div class="stats-icon-compact bg-success mx-auto mb-2">
+          <i class="bi bi-lightning"></i>
+        </div>
+        <h4 class="fw-bold text-success mb-1">&lt; 100ms</h4>
+        <p class="text-muted mb-0 fs-7">Tempo de resposta</p>
+      </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+      <div class="text-center">
+        <div class="stats-icon-compact bg-warning mx-auto mb-2">
+          <i class="bi bi-people"></i>
+        </div>
+        <h4 class="fw-bold text-warning mb-1">1000+</h4>
+        <p class="text-muted mb-0 fs-7">Usuários ativos</p>
+      </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+      <div class="text-center">
+        <div class="stats-icon-compact bg-danger mx-auto mb-2">
+          <i class="bi bi-award"></i>
+        </div>
+        <h4 class="fw-bold text-danger mb-1">24/7</h4>
+        <p class="text-muted mb-0 fs-7">Suporte técnico</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section - Compact -->
+  <div class="row py-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-lg" style="background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-800) 100%);">
+        <div class="card-body text-center text-white p-4">
+          <h3 class="fw-bold mb-3">Pronto para começar?</h3>
+          <p class="lead mb-3 opacity-75 fs-6">
+            Junte-se a centenas de usuários que já confiam em nosso sistema 
+            para gerenciar suas apólices de forma profissional.
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <%= link_to new_user_session_path, class: "btn btn-light btn-lg" do %>
+              <i class="bi bi-box-arrow-in-right me-2"></i>
+              Acessar Sistema
+            <% end %>
+            <%= link_to new_user_registration_path, class: "btn btn-outline-light btn-lg" do %>
+              <i class="bi bi-person-plus me-2"></i>
+              Criar Conta Grátis
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.opacity-75 {
+  opacity: 0.75;
+}
+
+/* Hero Cards */
+.hero-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  border: 1px solid var(--gray-200);
+}
+
+.hero-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-lg);
+  color: white;
+  margin: 0 auto;
+}
+
+/* Feature Cards */
+.feature-card {
+  background: white;
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  border: 1px solid var(--gray-200);
+  height: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  color: white;
+  margin: 0 auto;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-list li {
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-xs);
+  color: var(--gray-600);
+}
+
+/* Stats Icon Compact */
+.stats-icon-compact {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  color: white;
+}
+
+/* Font Sizes */
+.fs-6 {
+  font-size: 1rem !important;
+}
+
+.fs-7 {
+  font-size: 0.875rem !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .display-5 {
+    font-size: 2rem;
+  }
+  
+  .lead {
+    font-size: 1rem;
+  }
+  
+  .hero-card {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .feature-card {
+    margin-bottom: var(--spacing-sm);
+  }
+}
+</style>

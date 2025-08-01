@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# Test user for authentication tests
+test_user:
+  email: "test@example.com"
+  encrypted_password: <%= User.new.send(:password_digest, 'password123') %>
+  nome: "Test User"
+  cpf: "12345678901"
+  role: 2 # admin
+
+# Additional test users if needed
+admin_user:
+  email: "admin@example.com"
+  encrypted_password: <%= User.new.send(:password_digest, 'password123') %>
+  nome: "Admin User"
+  cpf: "12345678902"
+  role: 2 # admin
+
+operador_user:
+  email: "operador@example.com"
+  encrypted_password: <%= User.new.send(:password_digest, 'password123') %>
+  nome: "Operador User"
+  cpf: "12345678903"
+  role: 1 # operador
+
+cliente_user:
+  email: "cliente@example.com"
+  encrypted_password: <%= User.new.send(:password_digest, 'password123') %>
+  nome: "Cliente User"
+  cpf: "12345678904"
+  role: 0 # cliente

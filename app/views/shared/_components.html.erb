@@ -1,0 +1,308 @@
+<!-- Componentes Reutilizáveis para o Sistema de Apólices -->
+
+<!-- Stats Card Component -->
+<% def stats_card(title, value, icon, color, trend = nil, trend_text = nil) %>
+  <div class="stats-card">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h6 class="text-muted mb-1 fw-semibold"><%= title %></h6>
+        <h3 class="mb-0 fw-bold text-<%= color %>"><%= value %></h3>
+        <% if trend && trend_text %>
+          <small class="text-<%= trend %>">
+            <i class="bi bi-arrow-<%= trend == 'success' ? 'up' : 'down' %> me-1"></i><%= trend_text %>
+          </small>
+        <% end %>
+      </div>
+      <div class="stats-icon bg-<%= color %>">
+        <i class="bi bi-<%= icon %>"></i>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Action Button Component -->
+<% def action_button(text, icon, url, style = "primary", size = "sm", method = nil, confirm = nil) %>
+  <%= link_to url, 
+      class: "btn btn-#{style} btn-#{size}",
+      method: method,
+      data: { confirm: confirm },
+      title: text do %>
+    <i class="bi bi-<%= icon %> me-1"></i><%= text %>
+  <% end %>
+<% end %>
+
+<!-- Info Row Component -->
+<% def info_row(label, value, icon, color = "primary") %>
+  <div class="d-flex align-items-center mb-4">
+    <div class="stats-icon bg-<%= color %> me-3">
+      <i class="bi bi-<%= icon %>"></i>
+    </div>
+    <div>
+      <h6 class="mb-1 text-muted fw-semibold"><%= label %></h6>
+      <h6 class="mb-0 fw-bold text-dark"><%= value %></h6>
+    </div>
+  </div>
+<% end %>
+
+<!-- Status Badge Component -->
+<% def status_badge(status, text = nil) %>
+  <span class="badge <%= policy_status_badge(status) %>">
+    <i class="bi bi-circle-fill me-1"></i>
+    <%= text || status&.humanize || 'Não definido' %>
+  </span>
+<% end %>
+
+<!-- Page Header Component -->
+<% def page_header(title, subtitle = nil, actions = []) %>
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title mb-1 fw-bold text-dark">
+              <i class="bi bi-info-circle me-2 text-primary"></i><%= title %>
+            </h5>
+            <% if subtitle %>
+              <p class="text-muted mb-0"><%= subtitle %></p>
+            <% end %>
+          </div>
+          <% if actions.any? %>
+            <div class="d-flex gap-2">
+              <% actions.each do |action| %>
+                <%= action %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Empty State Component -->
+<% def empty_state(icon, title, description, action = nil) %>
+  <div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+      <div class="mb-4">
+        <div class="stats-icon bg-muted mx-auto" style="width: 80px; height: 80px; font-size: 2rem;">
+          <i class="bi bi-<%= icon %>"></i>
+        </div>
+      </div>
+      <h3 class="text-muted mb-3 fw-bold"><%= title %></h3>
+      <p class="text-muted mb-4 fs-5"><%= description %></p>
+      <% if action %>
+        <%= action %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<!-- Quick Actions Component -->
+<% def quick_actions(title, actions) %>
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="fw-bold text-dark mb-3">
+            <i class="bi bi-lightning me-2 text-warning"></i><%= title %>
+          </h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <% actions.each do |action| %>
+              <%= action %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Table Row Component -->
+<% def table_row(policy) %>
+  <tr class="align-middle">
+    <td class="px-4 py-3">
+      <span class="fw-bold text-primary"><%= policy.numero %></span>
+    </td>
+    <td class="px-4 py-3">
+      <div class="d-flex align-items-center">
+        <div class="stats-icon bg-primary me-3" style="width: 32px; height: 32px; font-size: 0.875rem;">
+          <i class="bi bi-person"></i>
+        </div>
+        <div>
+          <span class="fw-semibold text-dark"><%= policy.cliente.nome %></span>
+          <br>
+          <small class="text-muted"><%= policy.cliente.email %></small>
+        </div>
+      </div>
+    </td>
+    <td class="px-4 py-3">
+      <span class="text-muted"><%= policy.inicio_vigencia.strftime("%d/%m/%Y") %></span>
+    </td>
+    <td class="px-4 py-3">
+      <span class="text-muted"><%= policy.fim_vigencia.strftime("%d/%m/%Y") %></span>
+    </td>
+    <td class="px-4 py-3">
+      <%= status_badge(policy.status) %>
+    </td>
+    <td class="px-4 py-3">
+      <span class="fw-bold text-success"><%= number_to_currency(policy.valor, unit: "R$ ") %></span>
+    </td>
+    <td class="px-4 py-3">
+      <span class="fw-bold text-info"><%= number_to_currency(policy.premio, unit: "R$ ") %></span>
+    </td>
+    <td class="px-4 py-3 text-center">
+      <div class="btn-group" role="group">
+        <%= action_button("", "eye", policy_path(policy), "outline-primary", "sm", nil, nil) %>
+        <% if current_user.can_edit_policies? %>
+          <%= action_button("", "pencil", edit_policy_path(policy), "outline-warning", "sm", nil, nil) %>
+        <% end %>
+        <% if current_user.can_delete_policies? %>
+          <%= action_button("", "trash", delete_policy_path(policy), "outline-danger", "sm", :delete, "Tem certeza que deseja excluir esta apólice?") %>
+        <% end %>
+      </div>
+    </td>
+  </tr>
+<% end %>
+
+<!-- Form Field Component -->
+<% def form_field(form, field, label, type = "text", options = {}) %>
+  <div class="mb-4">
+    <label class="form-label fw-semibold text-dark">
+      <i class="bi bi-<%= options[:icon] || 'input-cursor' %> text-primary me-2"></i><%= label %>
+    </label>
+    <% case type %>
+    <% when "text" %>
+      <%= form.text_field field, 
+          class: "form-control form-control-lg", 
+          placeholder: options[:placeholder],
+          **options.except(:icon, :placeholder) %>
+    <% when "email" %>
+      <%= form.email_field field, 
+          class: "form-control form-control-lg", 
+          placeholder: options[:placeholder],
+          **options.except(:icon, :placeholder) %>
+    <% when "password" %>
+      <%= form.password_field field, 
+          class: "form-control form-control-lg", 
+          placeholder: options[:placeholder],
+          **options.except(:icon, :placeholder) %>
+    <% when "select" %>
+      <%= form.collection_select field, 
+          options[:collection], 
+          options[:value_method], 
+          options[:label_method], 
+          { prompt: options[:prompt] }, 
+          { class: "form-select form-select-lg" } %>
+    <% when "date" %>
+      <%= form.date_field field, 
+          class: "form-control form-control-lg",
+          **options.except(:icon, :placeholder) %>
+    <% when "number" %>
+      <%= form.number_field field, 
+          class: "form-control form-control-lg",
+          step: options[:step] || "0.01",
+          **options.except(:icon, :placeholder, :step) %>
+    <% end %>
+    <% if options[:help_text] %>
+      <div class="form-text">
+        <i class="bi bi-info-circle text-muted me-1"></i>
+        <%= options[:help_text] %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<!-- Alert Component -->
+<% def alert_component(type, message, dismissible = true) %>
+  <div class="alert alert-<%= type %> <%= 'alert-dismissible fade show' if dismissible %>" role="alert">
+    <i class="bi bi-<%= type == 'success' ? 'check-circle' : 'exclamation-triangle' %>"></i>
+    <%= message %>
+    <% if dismissible %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <% end %>
+  </div>
+<% end %>
+
+<!-- Loading Spinner Component -->
+<% def loading_spinner %>
+  <div class="d-flex justify-content-center align-items-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Carregando...</span>
+    </div>
+  </div>
+<% end %>
+
+<!-- Modal Component -->
+<% def modal_component(id, title, content) %>
+  <div class="modal fade" id="<%= id %>" tabindex="-1" aria-labelledby="<%= id %>Label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="<%= id %>Label"><%= title %></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <%= content %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Breadcrumb Component -->
+<% def breadcrumb_component(items) %>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <% items.each_with_index do |item, index| %>
+        <% if index == items.length - 1 %>
+          <li class="breadcrumb-item active" aria-current="page"><%= item[:text] %></li>
+        <% else %>
+          <li class="breadcrumb-item">
+            <%= link_to item[:text], item[:url], class: "text-decoration-none" %>
+          </li>
+        <% end %>
+      <% end %>
+    </ol>
+  </nav>
+<% end %>
+
+<!-- Progress Bar Component -->
+<% def progress_bar_component(percentage, label, color = "primary") %>
+  <div class="mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="fw-semibold text-dark"><%= label %></span>
+      <span class="text-muted"><%= percentage %>%</span>
+    </div>
+    <div class="progress" style="height: 8px;">
+      <div class="progress-bar bg-<%= color %>" 
+           role="progressbar" 
+           style="width: <%= percentage %>%" 
+           aria-valuenow="<%= percentage %>" 
+           aria-valuemin="0" 
+           aria-valuemax="100">
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Card Component -->
+<% def card_component(title = nil, subtitle = nil, icon = nil, color = "primary") %>
+  <div class="card border-0 shadow-sm">
+    <% if title %>
+      <div class="card-header bg-light border-0">
+        <h5 class="card-title mb-0 fw-bold text-dark">
+          <% if icon %>
+            <i class="bi bi-<%= icon %> me-2 text-<%= color %>"></i>
+          <% end %>
+          <%= title %>
+        </h5>
+        <% if subtitle %>
+          <small class="text-muted"><%= subtitle %></small>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="card-body">
+      <%= yield %>
+    </div>
+  </div>
+<% end %> 

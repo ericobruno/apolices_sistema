@@ -1,0 +1,617 @@
+<% content_for :title, "Nova Apólice - Sistema de Apólices" %>
+<% content_for :page_title, "Nova Apólice" %>
+
+<div class="container-fluid py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+      
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="h3 mb-1 fw-semibold text-dark">Nova Apólice</h2>
+          <p class="text-muted mb-0">Preencha os dados para criar uma nova apólice</p>
+        </div>
+        <%= link_to policies_path, class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left me-2"></i>Voltar
+        <% end %>
+      </div>
+
+      <%= form_with(model: @policy, local: true, class: "policy-form") do |form| %>
+        <!-- Hidden fields for client data -->
+        <input type="hidden" name="selected_client_id" id="selected-client-id">
+        <input type="hidden" name="new_client[nome]" id="new-client-nome">
+        <input type="hidden" name="new_client[email]" id="new-client-email">
+        <input type="hidden" name="new_client[cpf]" id="new-client-cpf-hidden">
+        <input type="hidden" name="new_client[telefone]" id="new-client-telefone-hidden">
+        <input type="hidden" name="new_client[nascimento]" id="new-client-nascimento-hidden">
+        <input type="hidden" name="new_client[endereco]" id="new-client-endereco-hidden">
+        <input type="hidden" name="new_client[cidade]" id="new-client-cidade-hidden">
+        <input type="hidden" name="new_client[estado]" id="new-client-estado-hidden">
+        <input type="hidden" name="new_client[profissao]" id="new-client-profissao-hidden">
+        <input type="hidden" name="new_client[empresa]" id="new-client-empresa-hidden">
+
+        <% if @policy.errors.any? %>
+          <div class="alert alert-danger mb-4">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-exclamation-triangle me-3"></i>
+              <div>
+                <h6 class="mb-1 fw-semibold"><%= pluralize(@policy.errors.count, "erro") %> impediram esta apólice de ser salva:</h6>
+                <ul class="mb-0 small">
+                  <% @policy.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="row g-4">
+          <!-- Main Form -->
+          <div class="col-lg-8">
+            
+            <!-- Client Section -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-white border-bottom py-3">
+                <h5 class="mb-0 fw-semibold text-dark">
+                  <i class="bi bi-person me-2 text-primary"></i>Dados do Cliente
+                </h5>
+              </div>
+              <div class="card-body p-4">
+                
+                <!-- Client Search -->
+                <div class="mb-4">
+                  <label class="form-label fw-semibold mb-3">Buscar Cliente Existente</label>
+                  <div class="row g-3">
+                    <div class="col-md-8">
+                      <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                          <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0" id="client-search" 
+                               placeholder="Digite nome, CPF ou email...">
+                        <button type="button" class="btn btn-primary" onclick="searchClient()">
+                          Buscar
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <button type="button" class="btn btn-outline-success w-100" onclick="showNewClientForm()">
+                        <i class="bi bi-person-plus me-2"></i>Novo Cliente
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <!-- Search Results -->
+                  <div id="search-results" class="mt-3" style="display: none;">
+                    <div class="list-group">
+                      <!-- Results will be populated here -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- New Client Form -->
+                <div id="new-client-form" style="display: none;">
+                  <div class="border rounded p-4 bg-light">
+                    <h6 class="mb-3 fw-semibold">Cadastrar Novo Cliente</h6>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Nome Completo <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="client-nome" placeholder="Nome completo">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="client-email" placeholder="email@exemplo.com">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label fw-semibold">CPF <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="client-cpf" placeholder="000.000.000-00">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label fw-semibold">Telefone</label>
+                        <input type="text" class="form-control" id="client-telefone" placeholder="(11) 99999-9999">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label fw-semibold">Data de Nascimento</label>
+                        <input type="date" class="form-control" id="client-nascimento">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Endereço</label>
+                        <input type="text" class="form-control" id="client-endereco" placeholder="Rua, número, bairro">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label fw-semibold">Cidade</label>
+                        <input type="text" class="form-control" id="client-cidade" placeholder="São Paulo">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label fw-semibold">Estado</label>
+                        <select class="form-select" id="client-estado">
+                          <option value="">Selecione</option>
+                          <option value="AC">Acre</option>
+                          <option value="AL">Alagoas</option>
+                          <option value="AP">Amapá</option>
+                          <option value="AM">Amazonas</option>
+                          <option value="BA">Bahia</option>
+                          <option value="CE">Ceará</option>
+                          <option value="DF">Distrito Federal</option>
+                          <option value="ES">Espírito Santo</option>
+                          <option value="GO">Goiás</option>
+                          <option value="MA">Maranhão</option>
+                          <option value="MT">Mato Grosso</option>
+                          <option value="MS">Mato Grosso do Sul</option>
+                          <option value="MG">Minas Gerais</option>
+                          <option value="PA">Pará</option>
+                          <option value="PB">Paraíba</option>
+                          <option value="PR">Paraná</option>
+                          <option value="PE">Pernambuco</option>
+                          <option value="PI">Piauí</option>
+                          <option value="RJ">Rio de Janeiro</option>
+                          <option value="RN">Rio Grande do Norte</option>
+                          <option value="RS">Rio Grande do Sul</option>
+                          <option value="RO">Rondônia</option>
+                          <option value="RR">Roraima</option>
+                          <option value="SC">Santa Catarina</option>
+                          <option value="SP">São Paulo</option>
+                          <option value="SE">Sergipe</option>
+                          <option value="TO">Tocantins</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Profissão</label>
+                        <input type="text" class="form-control" id="client-profissao" placeholder="Ex: Advogado, Médico">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Empresa</label>
+                        <input type="text" class="form-control" id="client-empresa" placeholder="Nome da empresa">
+                      </div>
+                      <div class="col-12">
+                        <div class="d-flex gap-2">
+                          <button type="button" class="btn btn-success" onclick="saveNewClient()">
+                            <i class="bi bi-check-circle me-2"></i>Salvar Cliente
+                          </button>
+                          <button type="button" class="btn btn-outline-secondary" onclick="hideNewClientForm()">
+                            Cancelar
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Selected Client Info -->
+                <div id="selected-client-info" style="display: none;">
+                  <div class="border rounded p-3 bg-primary bg-opacity-10">
+                    <div class="d-flex align-items-center justify-content-between">
+                      <div class="d-flex align-items-center">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+                             style="width: 40px; height: 40px;">
+                          <i class="bi bi-person text-white"></i>
+                        </div>
+                        <div>
+                          <h6 class="mb-1 fw-semibold" id="selected-client-name">Nome do Cliente</h6>
+                          <p class="mb-0 text-muted small" id="selected-client-email">email@exemplo.com</p>
+                          <p class="mb-0 text-muted small" id="selected-client-cpf">CPF: 000.000.000-00</p>
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearSelectedClient()">
+                        <i class="bi bi-x me-1"></i>Alterar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Policy Information -->
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-white border-bottom py-3">
+                <h5 class="mb-0 fw-semibold text-dark">
+                  <i class="bi bi-shield-check me-2 text-success"></i>Informações da Apólice
+                </h5>
+              </div>
+              <div class="card-body p-4">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Início da Vigência <span class="text-danger">*</span></label>
+                    <%= form.date_field :inicio_vigencia, class: "form-control", id: "inicio_vigencia" %>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Fim da Vigência <span class="text-danger">*</span></label>
+                    <%= form.date_field :fim_vigencia, class: "form-control", id: "fim_vigencia" %>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">Tipo de Cobertura <span class="text-danger">*</span></label>
+                    <%= form.text_field :tipo_cobertura, class: "form-control", 
+                        placeholder: "Ex: Seguro Auto, Seguro Residencial, Seguro de Vida", id: "tipo_cobertura" %>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold">Status</label>
+                    <%= form.select :status, Policy.statuses.keys.map { |s| [s.humanize, s] }, 
+                        {}, { class: "form-select", id: "status" } %>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold">Valor Segurado <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text">R$</span>
+                      <%= form.number_field :valor, step: :any, class: "form-control", 
+                          placeholder: "0,00", id: "valor" %>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold">Prêmio <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text">R$</span>
+                      <%= form.number_field :premio, step: :any, class: "form-control", 
+                          placeholder: "0,00", id: "premio" %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <%= link_to policies_path, class: "btn btn-outline-secondary" do %>
+                <i class="bi bi-x me-2"></i>Cancelar
+              <% end %>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-primary" onclick="fillSampleData()">
+                  <i class="bi bi-magic me-2"></i>Exemplo
+                </button>
+                <button type="button" class="btn btn-outline-secondary" onclick="clearForm()">
+                  <i class="bi bi-arrow-clockwise me-2"></i>Limpar
+                </button>
+                <%= form.submit "Criar Apólice", class: "btn btn-primary" do %>
+                  <i class="bi bi-check-circle me-2"></i>Criar Apólice
+                <% end %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-white border-bottom py-3">
+                <h6 class="mb-0 fw-semibold text-dark">
+                  <i class="bi bi-info-circle me-2 text-info"></i>Informações
+                </h6>
+              </div>
+              <div class="card-body p-4">
+                <div class="mb-4">
+                  <h6 class="fw-semibold mb-3">Campos Obrigatórios</h6>
+                  <ul class="list-unstyled small text-muted">
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Cliente (buscar ou cadastrar)</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Início e fim da vigência</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Tipo de cobertura</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Valor segurado</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i>Prêmio</li>
+                  </ul>
+                </div>
+                
+                <div class="mb-4">
+                  <h6 class="fw-semibold mb-3">Dicas</h6>
+                  <div class="small text-muted">
+                    <p class="mb-2"><strong>Vigência:</strong> A data de fim deve ser posterior à data de início.</p>
+                    <p class="mb-2"><strong>Valor Segurado:</strong> Montante total coberto pela apólice.</p>
+                    <p class="mb-0"><strong>Prêmio:</strong> Valor pago pelo cliente.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<style>
+.container-fluid {
+  max-width: 1400px;
+}
+
+.card {
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.form-control, .form-select {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  color: #6c757d;
+}
+
+.btn {
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.list-group-item {
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.list-group-item:last-child {
+  margin-bottom: 0;
+}
+
+.alert {
+  border-radius: 8px;
+  border: none;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.bg-primary {
+  background-color: #0d6efd !important;
+}
+
+.bg-success {
+  background-color: #198754 !important;
+}
+
+.bg-info {
+  background-color: #0dcaf0 !important;
+}
+
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1rem !important;
+  }
+  
+  .btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+</style>
+
+<script>
+// Client search and management functions
+let selectedClient = null;
+
+function searchClient() {
+  const searchTerm = document.getElementById('client-search').value.trim();
+  if (!searchTerm) {
+    showAlert('Por favor, digite um termo para buscar.', 'warning');
+    return;
+  }
+
+  // Show loading state
+  const resultsContainer = document.getElementById('search-results');
+  const listGroup = resultsContainer.querySelector('.list-group');
+  listGroup.innerHTML = `
+    <div class="list-group-item text-center py-3">
+      <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+      <span class="text-muted">Buscando clientes...</span>
+    </div>
+  `;
+  resultsContainer.style.display = 'block';
+
+  // Make AJAX request to search clients
+  fetch(`/policies/search_clients?term=${encodeURIComponent(searchTerm)}`)
+    .then(response => response.json())
+    .then(data => {
+      displaySearchResults(data);
+    })
+    .catch(error => {
+      console.error('Error searching clients:', error);
+      listGroup.innerHTML = `
+        <div class="list-group-item text-center text-danger py-3">
+          <i class="bi bi-exclamation-triangle me-2"></i>
+          Erro ao buscar clientes. Tente novamente.
+        </div>
+      `;
+    });
+}
+
+function displaySearchResults(results) {
+  const resultsContainer = document.getElementById('search-results');
+  const listGroup = resultsContainer.querySelector('.list-group');
+  
+  if (results.length === 0) {
+    listGroup.innerHTML = `
+      <div class="list-group-item text-center text-muted py-3">
+        <i class="bi bi-search me-2"></i>
+        Nenhum cliente encontrado.
+        <button type="button" class="btn btn-outline-success btn-sm ms-2" onclick="showNewClientForm()">
+          Cadastrar Novo
+        </button>
+      </div>
+    `;
+  } else {
+    listGroup.innerHTML = results.map(client => `
+      <div class="list-group-item list-group-item-action" onclick="selectClient(${client.id})">
+        <div class="d-flex align-items-center">
+          <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+               style="width: 32px; height: 32px;">
+            <i class="bi bi-person text-white small"></i>
+          </div>
+          <div class="flex-grow-1">
+            <h6 class="mb-1 fw-semibold">${client.nome}</h6>
+            <p class="mb-1 text-muted small">${client.email}</p>
+            <p class="mb-0 text-muted small">CPF: ${client.cpf} | Tel: ${client.telefone}</p>
+          </div>
+          <i class="bi bi-chevron-right text-muted"></i>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  resultsContainer.style.display = 'block';
+}
+
+function selectClient(clientId) {
+  // Find the client data from the search results
+  const clientElement = document.querySelector(`[onclick="selectClient(${clientId})"]`);
+  const clientName = clientElement.querySelector('h6').textContent;
+  const clientEmail = clientElement.querySelector('p').textContent;
+  const clientInfo = clientElement.querySelector('p:last-child').textContent;
+  const clientCpf = clientInfo.split('CPF: ')[1].split(' |')[0];
+  
+  selectedClient = {
+    id: clientId,
+    nome: clientName,
+    email: clientEmail,
+    cpf: clientCpf,
+    telefone: clientInfo.split('Tel: ')[1]
+  };
+  
+  // Update selected client display
+  document.getElementById('selected-client-name').textContent = selectedClient.nome;
+  document.getElementById('selected-client-email').textContent = selectedClient.email;
+  document.getElementById('selected-client-cpf').textContent = `CPF: ${selectedClient.cpf}`;
+  
+  // Set hidden field for form submission
+  document.getElementById('selected-client-id').value = selectedClient.id;
+  
+  // Show selected client info and hide search
+  document.getElementById('selected-client-info').style.display = 'block';
+  document.getElementById('search-results').style.display = 'none';
+  document.getElementById('client-search').value = '';
+  
+  showAlert('Cliente selecionado com sucesso!', 'success');
+}
+
+function clearSelectedClient() {
+  selectedClient = null;
+  document.getElementById('selected-client-info').style.display = 'none';
+  document.getElementById('client-search').value = '';
+  document.getElementById('search-results').style.display = 'none';
+}
+
+function showNewClientForm() {
+  document.getElementById('new-client-form').style.display = 'block';
+  document.getElementById('search-results').style.display = 'none';
+  document.getElementById('client-search').value = '';
+}
+
+function hideNewClientForm() {
+  document.getElementById('new-client-form').style.display = 'none';
+}
+
+function saveNewClient() {
+  const nome = document.getElementById('client-nome').value.trim();
+  const email = document.getElementById('client-email').value.trim();
+  const cpf = document.getElementById('client-cpf').value.trim();
+  
+  if (!nome || !email || !cpf) {
+    showAlert('Por favor, preencha os campos obrigatórios (Nome, Email e CPF).', 'warning');
+    return;
+  }
+  
+  // Prepare new client data
+  const newClient = {
+    id: Date.now(), // Temporary ID
+    nome: nome,
+    email: email,
+    cpf: cpf,
+    telefone: document.getElementById('client-telefone').value,
+    nascimento: document.getElementById('client-nascimento').value,
+    endereco: document.getElementById('client-endereco').value,
+    cidade: document.getElementById('client-cidade').value,
+    estado: document.getElementById('client-estado').value,
+    profissao: document.getElementById('client-profissao').value,
+    empresa: document.getElementById('client-empresa').value
+  };
+  
+  selectedClient = newClient;
+  
+  // Update selected client display
+  document.getElementById('selected-client-name').textContent = newClient.nome;
+  document.getElementById('selected-client-email').textContent = newClient.email;
+  document.getElementById('selected-client-cpf').textContent = `CPF: ${newClient.cpf}`;
+  
+  // Set hidden fields for form submission
+  document.getElementById('new-client-nome').value = newClient.nome;
+  document.getElementById('new-client-email').value = newClient.email;
+  document.getElementById('new-client-cpf-hidden').value = newClient.cpf;
+  document.getElementById('new-client-telefone-hidden').value = newClient.telefone;
+  document.getElementById('new-client-nascimento-hidden').value = newClient.nascimento;
+  document.getElementById('new-client-endereco-hidden').value = newClient.endereco;
+  document.getElementById('new-client-cidade-hidden').value = newClient.cidade;
+  document.getElementById('new-client-estado-hidden').value = newClient.estado;
+  document.getElementById('new-client-profissao-hidden').value = newClient.profissao;
+  document.getElementById('new-client-empresa-hidden').value = newClient.empresa;
+  
+  // Hide form and show selected client
+  hideNewClientForm();
+  document.getElementById('selected-client-info').style.display = 'block';
+  
+  // Clear form
+  document.querySelectorAll('#new-client-form input, #new-client-form select').forEach(field => {
+    field.value = '';
+  });
+  
+  showAlert('Cliente cadastrado e selecionado com sucesso!', 'success');
+}
+
+function showAlert(message, type = 'info') {
+  const alertDiv = document.createElement('div');
+  alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+  alertDiv.innerHTML = `
+    ${message}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  `;
+  
+  const container = document.querySelector('.policy-form');
+  container.insertBefore(alertDiv, container.firstChild);
+  
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    if (alertDiv.parentNode) {
+      alertDiv.remove();
+    }
+  }, 5000);
+}
+
+// Sample data function
+function fillSampleData() {
+  document.getElementById('inicio_vigencia').value = new Date().toISOString().split('T')[0];
+  document.getElementById('fim_vigencia').value = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  document.getElementById('tipo_cobertura').value = 'Seguro Auto';
+  document.getElementById('valor').value = '50000.00';
+  document.getElementById('premio').value = '2500.00';
+  document.getElementById('status').value = 'ativa';
+  
+  showAlert('Dados de exemplo preenchidos!', 'success');
+}
+
+// Clear form function
+function clearForm() {
+  const form = document.querySelector('.policy-form');
+  form.reset();
+  clearSelectedClient();
+  hideNewClientForm();
+  document.getElementById('search-results').style.display = 'none';
+  
+  showAlert('Formulário limpo com sucesso!', 'info');
+}
+</script>

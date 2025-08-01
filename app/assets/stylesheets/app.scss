@@ -1,0 +1,163 @@
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons';
+
+// Custom styles for better font sizes and readability
+
+// Global font size adjustments
+body {
+  font-size: 1.2rem !important;
+  line-height: 1.7 !important;
+}
+
+// Increase base font sizes
+h1, .h1 { font-size: 2.5rem !important; }
+h2, .h2 { font-size: 2rem !important; }
+h3, .h3 { font-size: 1.75rem !important; }
+h4, .h4 { font-size: 1.5rem !important; }
+h5, .h5 { font-size: 1.25rem !important; }
+h6, .h6 { font-size: 1.1rem !important; }
+
+// Form elements
+.form-control, .form-select, input, select, textarea {
+  font-size: 1.2rem !important;
+  padding: 0.875rem 1rem !important;
+}
+
+.form-label {
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+}
+
+// Buttons
+.btn {
+  font-size: 1.2rem !important;
+  padding: 0.875rem 1.5rem !important;
+}
+
+.btn-sm {
+  font-size: 1.1rem !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.btn-lg {
+  font-size: 1.3rem !important;
+  padding: 1rem 2rem !important;
+}
+
+// Table improvements
+.table {
+  font-size: 1.4rem !important;
+}
+
+.table th {
+  font-size: 1.6rem !important;
+  font-weight: 600 !important;
+}
+
+.table td {
+  font-size: 1.4rem !important;
+  padding: 1.5rem 1rem !important;
+}
+
+// Card improvements
+.card-title {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+}
+
+.card-body {
+  font-size: 1.2rem !important;
+}
+
+// Navigation
+.navbar-brand {
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+}
+
+.nav-link {
+  font-size: 1.3rem !important;
+}
+
+// Alert improvements
+.alert {
+  font-size: 1.2rem !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+// Badge improvements
+.badge {
+  font-size: 1.1rem !important;
+  padding: 0.5rem 0.875rem !important;
+}
+
+// Modal improvements
+.modal-title {
+  font-size: 1.75rem !important;
+  font-weight: 600 !important;
+}
+
+.modal-body {
+  font-size: 1.2rem !important;
+}
+
+// List improvements
+.list-group-item {
+  font-size: 1.2rem !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+// Dropdown improvements
+.dropdown-item {
+  font-size: 1.2rem !important;
+  padding: 0.875rem 1.5rem !important;
+}
+
+// Pagination improvements
+.page-link {
+  font-size: 1.2rem !important;
+  padding: 0.875rem 1.25rem !important;
+}
+
+// Progress bar improvements
+.progress {
+  height: 1.5rem !important;
+}
+
+// Tooltip improvements
+.tooltip {
+  font-size: 1.2rem !important;
+}
+
+// Custom utility classes for larger text
+.text-lg { font-size: 1.4rem !important; }
+.text-xl { font-size: 1.6rem !important; }
+.text-2xl { font-size: 1.8rem !important; }
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  body {
+    font-size: 1.4rem !important;
+  }
+  
+  .form-control, .form-select, input, select, textarea {
+    font-size: 1.4rem !important;
+  }
+  
+  .btn {
+    font-size: 1.4rem !important;
+  }
+  
+  .table {
+    font-size: 1.6rem !important;
+  }
+  
+  .table th {
+    font-size: 1.8rem !important;
+  }
+  
+  .table td {
+    font-size: 1.6rem !important;
+    padding: 1.75rem 1.25rem !important;
+  }
+} 

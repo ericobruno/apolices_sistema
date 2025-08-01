@@ -1,0 +1,388 @@
+<% content_for :title, "Apólice #{@policy.numero} - Sistema de Apólices" %>
+<% content_for :page_title, "Apólice #{@policy.numero}" %>
+
+<!-- Header Actions - Compact -->
+<div class="row mb-3">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body d-flex justify-content-between align-items-center py-3">
+        <div>
+          <h6 class="card-title mb-0 fw-bold text-dark">
+            <i class="bi bi-info-circle me-2 text-primary"></i>Detalhes da Apólice
+          </h6>
+          <small class="text-muted">Informações completas da apólice <%= @policy.numero %></small>
+        </div>
+        <div class="d-flex gap-2">
+          <%= link_to policies_path, class: "btn btn-outline-secondary btn-sm" do %>
+            <i class="bi bi-arrow-left me-1"></i>Voltar
+          <% end %>
+          <% if current_user.can_edit_policies? %>
+            <%= link_to edit_policy_path(@policy), class: "btn btn-warning btn-sm" do %>
+              <i class="bi bi-pencil me-1"></i>Editar
+            <% end %>
+          <% end %>
+          <% if current_user.can_delete_policies? %>
+            <form action="/policies/<%= @policy.id %>" method="post" style="display: inline;">
+              <input type="hidden" name="_method" value="delete">
+              <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+              <button type="submit" 
+                      class="btn btn-danger btn-sm"
+                      onclick="return confirm('Tem certeza que deseja excluir esta apólice?')">
+                <i class="bi bi-trash me-1"></i>Excluir
+              </button>
+            </form>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <!-- Main Policy Information -->
+  <div class="col-lg-8 mb-3">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-light border-0 py-3">
+        <h6 class="card-title mb-0 fw-bold text-dark">
+          <i class="bi bi-info-circle me-2 text-primary"></i>Informações da Apólice
+        </h6>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="info-row-compact">
+              <div class="info-icon bg-primary">
+                <i class="bi bi-hash"></i>
+              </div>
+              <div class="info-content">
+                <label class="info-label">Número da Apólice</label>
+                <div class="info-value text-primary"><%= @policy.numero %></div>
+              </div>
+            </div>
+            
+            <div class="info-row-compact">
+              <div class="info-icon bg-info">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <div class="info-content">
+                <label class="info-label">Status</label>
+                <span class="badge badge-refined <%= policy_status_badge(@policy.status) %>">
+                  <%= @policy.status&.humanize || 'Não definido' %>
+                </span>
+              </div>
+            </div>
+            
+            <div class="info-row-compact">
+              <div class="info-icon bg-warning">
+                <i class="bi bi-gear"></i>
+              </div>
+              <div class="info-content">
+                <label class="info-label">Tipo de Cobertura</label>
+                <div class="info-value"><%= @policy.tipo_cobertura %></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-3">
+            <div class="info-row-compact">
+              <div class="info-icon bg-success">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+              <div class="info-content">
+                <label class="info-label">Início da Vigência</label>
+                <div class="info-value"><%= @policy.inicio_vigencia.strftime("%d/%m/%Y") %></div>
+              </div>
+            </div>
+            
+            <div class="info-row-compact">
+              <div class="info-icon bg-danger">
+                <i class="bi bi-calendar-x"></i>
+              </div>
+              <div class="info-content">
+                <label class="info-label">Fim da Vigência</label>
+                <div class="info-value"><%= @policy.fim_vigencia.strftime("%d/%m/%Y") %></div>
+              </div>
+            </div>
+            
+            <div class="info-row-compact">
+              <div class="info-icon bg-success">
+                <i class="bi bi-currency-dollar"></i>
+              </div>
+              <div class="info-content">
+                <label class="info-label">Valor Segurado</label>
+                <div class="info-value text-success fw-bold"><%= number_to_currency(@policy.valor, unit: "R$ ") %></div>
+              </div>
+            </div>
+            
+            <div class="info-row-compact">
+              <div class="info-icon bg-info">
+                <i class="bi bi-cash"></i>
+              </div>
+              <div class="info-content">
+                <label class="info-label">Prêmio</label>
+                <div class="info-value text-info fw-bold"><%= number_to_currency(@policy.premio, unit: "R$ ") %></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Sidebar Information -->
+  <div class="col-lg-4">
+    <!-- Client Information -->
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-light border-0 py-3">
+        <h6 class="card-title mb-0 fw-bold text-dark">
+          <i class="bi bi-person me-2 text-primary"></i>Informações do Cliente
+        </h6>
+      </div>
+      <div class="card-body">
+        <div class="client-info">
+          <div class="client-avatar bg-primary">
+            <i class="bi bi-person"></i>
+          </div>
+          <div class="client-details">
+            <h6 class="fw-bold text-dark mb-1"><%= @policy.cliente.nome %></h6>
+            <span class="badge bg-info fs-8"><%= @policy.cliente.role.humanize %></span>
+          </div>
+        </div>
+        
+        <div class="client-data">
+          <div class="data-item">
+            <i class="bi bi-envelope text-muted me-2"></i>
+            <span class="text-muted fs-7">Email:</span>
+            <div class="fw-medium text-dark fs-7"><%= @policy.cliente.email %></div>
+          </div>
+          
+          <div class="data-item">
+            <i class="bi bi-person-badge text-muted me-2"></i>
+            <span class="text-muted fs-7">CPF:</span>
+            <div class="fw-medium text-dark fs-7"><%= @policy.cliente.cpf %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- System Information -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-light border-0 py-3">
+        <h6 class="card-title mb-0 fw-bold text-dark">
+          <i class="bi bi-gear me-2 text-primary"></i>Informações do Sistema
+        </h6>
+      </div>
+      <div class="card-body">
+        <div class="system-data">
+          <div class="data-item">
+            <i class="bi bi-calendar-plus text-muted me-2"></i>
+            <span class="text-muted fs-7">Criada em:</span>
+            <div class="fw-medium text-dark fs-7"><%= @policy.created_at.strftime("%d/%m/%Y %H:%M") %></div>
+          </div>
+          
+          <div class="data-item">
+            <i class="bi bi-calendar-check text-muted me-2"></i>
+            <span class="text-muted fs-7">Atualizada em:</span>
+            <div class="fw-medium text-dark fs-7"><%= @policy.updated_at.strftime("%d/%m/%Y %H:%M") %></div>
+          </div>
+        </div>
+        
+        <div class="system-note">
+          <i class="bi bi-info-circle text-primary me-2"></i>
+          <small class="text-muted">
+            Esta apólice foi criada no sistema e está sendo gerenciada automaticamente.
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Additional Actions - Compact -->
+<div class="row mt-3">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-2">
+        <div class="d-flex gap-2 flex-wrap">
+          <%= link_to policies_path, class: "btn btn-outline-secondary btn-xs" do %>
+            <i class="bi bi-arrow-left me-1"></i>Voltar à Lista
+          <% end %>
+          <% if current_user.can_edit_policies? %>
+            <%= link_to edit_policy_path(@policy), class: "btn btn-outline-warning btn-xs" do %>
+              <i class="bi bi-pencil me-1"></i>Editar Apólice
+            <% end %>
+          <% end %>
+          <button class="btn btn-outline-info btn-xs" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Imprimir
+          </button>
+          <button class="btn btn-outline-primary btn-xs" onclick="window.history.back()">
+            <i class="bi bi-arrow-return-left me-1"></i>Voltar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Compact Info Rows */
+.info-row-compact {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  color: white;
+  flex-shrink: 0;
+  margin-right: var(--spacing-md);
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-label {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--gray-500);
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info-value {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--gray-900);
+  margin: 0;
+}
+
+/* Client Info */
+.client-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.client-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-lg);
+  color: white;
+  margin-right: var(--spacing-md);
+}
+
+.client-details h6 {
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Data Items */
+.data-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.data-item span {
+  font-size: var(--font-size-xs);
+}
+
+.data-item div {
+  margin-top: var(--spacing-xs);
+}
+
+/* System Note */
+.system-note {
+  background: var(--primary-50);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  display: flex;
+  align-items: flex-start;
+}
+
+.system-note small {
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+
+/* Refined Badge */
+.badge-refined {
+  font-size: var(--font-size-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Button Sizes */
+.btn-xs {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-sm);
+}
+
+.btn-sm {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+/* Font Sizes */
+.fs-7 {
+  font-size: 0.8125rem !important; /* 13px */
+}
+
+.fs-8 {
+  font-size: 0.75rem !important; /* 12px */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .info-row-compact {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .info-icon {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-xs);
+  }
+  
+  .client-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Print styles */
+@media print {
+  .btn, .sidebar, .header {
+    display: none !important;
+  }
+  
+  .main-content {
+    margin-left: 0 !important;
+  }
+  
+  .content-wrapper {
+    padding: 0 !important;
+  }
+  
+  .card {
+    border: 1px solid var(--gray-300) !important;
+    box-shadow: none !important;
+  }
+}
+</style>

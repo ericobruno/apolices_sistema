@@ -1,0 +1,151 @@
+// Custom styles for better font sizes and readability
+
+// Global font size adjustments
+body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+// Increase base font sizes
+h1, .h1 { font-size: 2.5rem; }
+h2, .h2 { font-size: 2rem; }
+h3, .h3 { font-size: 1.75rem; }
+h4, .h4 { font-size: 1.5rem; }
+h5, .h5 { font-size: 1.25rem; }
+h6, .h6 { font-size: 1.1rem; }
+
+// Form elements
+.form-control {
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.form-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+// Buttons
+.btn {
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.btn-sm {
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-lg {
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+}
+
+// Table improvements
+.table {
+  font-size: 1.25rem;
+}
+
+.table th {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.table td {
+  font-size: 1.25rem;
+  padding: 1.5rem 1rem;
+}
+
+// Card improvements
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.card-body {
+  font-size: 1rem;
+}
+
+// Navigation
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-link {
+  font-size: 1.1rem;
+}
+
+// Alert improvements
+.alert {
+  font-size: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+// Badge improvements
+.badge {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+}
+
+// Modal improvements
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.modal-body {
+  font-size: 1rem;
+}
+
+// List improvements
+.list-group-item {
+  font-size: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+// Dropdown improvements
+.dropdown-item {
+  font-size: 1rem;
+  padding: 0.75rem 1.25rem;
+}
+
+// Pagination improvements
+.page-link {
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+// Progress bar improvements
+.progress {
+  height: 1.5rem;
+}
+
+// Tooltip improvements
+.tooltip {
+  font-size: 1rem;
+}
+
+// Custom utility classes for larger text
+.text-lg { font-size: 1.2rem !important; }
+.text-xl { font-size: 1.4rem !important; }
+.text-2xl { font-size: 1.6rem !important; }
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  body {
+    font-size: 18px;
+  }
+  
+  .form-control {
+    font-size: 18px;
+  }
+  
+  .btn {
+    font-size: 18px;
+  }
+  
+  .table {
+    font-size: 18px;
+  }
+} 

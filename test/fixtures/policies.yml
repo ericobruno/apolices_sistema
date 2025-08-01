@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  numero: MyString
+  cliente_id: 1
+  inicio_vigencia: 2025-07-30
+  fim_vigencia: 2025-07-30
+  status: MyString
+  valor: 9.99
+  premio: 9.99
+  tipo_cobertura: MyString
+
+two:
+  numero: MyString
+  cliente_id: 1
+  inicio_vigencia: 2025-07-30
+  fim_vigencia: 2025-07-30
+  status: MyString
+  valor: 9.99
+  premio: 9.99
+  tipo_cobertura: MyString

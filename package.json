@@ -1,0 +1,12 @@
+{
+  "name": "app",
+  "private": "true",
+  "scripts": {
+    "build:css": "echo 'CSS build skipped for simplicity'",
+    "watch:css": "echo 'CSS watch skipped for simplicity'"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,243 @@
+<% content_for :title, "Editar Apólice #{@policy.numero}" %>
+<% content_for :page_title, "Editar Apólice #{@policy.numero}" %>
+
+<!-- Header Actions -->
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="card-title mb-0">
+            <i class="bi bi-pencil-square me-2"></i>Editar Apólice <%= @policy.numero %>
+          </h5>
+          <p class="text-muted mb-0">Atualize as informações da apólice</p>
+        </div>
+        <div class="d-flex gap-2">
+          <%= link_to policy_path(@policy), class: "btn btn-outline-primary" do %>
+            <i class="bi bi-eye me-2"></i>Visualizar
+          <% end %>
+          <%= link_to policies_path, class: "btn btn-outline-secondary" do %>
+            <i class="bi bi-arrow-left me-2"></i>Voltar
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="bi bi-info-circle me-2"></i>Informações da Apólice
+        </h5>
+      </div>
+      <div class="card-body">
+        <%= form_with(model: @policy, local: true) do |form| %>
+          <% if @policy.errors.any? %>
+            <div class="alert alert-danger border-0 shadow-sm">
+              <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <h6 class="mb-0"><%= pluralize(@policy.errors.count, "erro") %> impediram esta apólice de ser salva:</h6>
+              </div>
+              <ul class="mb-0">
+                <% @policy.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <!-- Basic Information -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <h6 class="text-muted mb-3">
+                <i class="bi bi-card-text me-2"></i>Informações Básicas
+              </h6>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="form-floating">
+                <%= form.text_field :numero, class: "form-control", placeholder: "123456789012", id: "numero" %>
+                <%= form.label :numero, "Número da Apólice", for: "numero" %>
+              </div>
+              <div class="form-text">
+                <i class="bi bi-info-circle me-1"></i>Deve conter exatamente 12 dígitos
+              </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <div class="form-floating">
+                <%= form.collection_select :cliente_id, User.where(role: 'cliente'), :id, :nome, 
+                    { selected: @policy.cliente_id }, { class: "form-select", id: "cliente" } %>
+                <%= form.label :cliente_id, "Cliente", for: "cliente" %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coverage Information -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <h6 class="text-muted mb-3">
+                <i class="bi bi-shield-check me-2"></i>Informações de Cobertura
+              </h6>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="form-floating">
+                <%= form.date_field :inicio_vigencia, class: "form-control", id: "inicio_vigencia" %>
+                <%= form.label :inicio_vigencia, "Início da Vigência", for: "inicio_vigencia" %>
+              </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <div class="form-floating">
+                <%= form.date_field :fim_vigencia, class: "form-control", id: "fim_vigencia" %>
+                <%= form.label :fim_vigencia, "Fim da Vigência", for: "fim_vigencia" %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Financial Information -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <h6 class="text-muted mb-3">
+                <i class="bi bi-currency-dollar me-2"></i>Informações Financeiras
+              </h6>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="form-floating">
+                <%= form.select :status, Policy.statuses.keys.map { |s| [s.humanize, s] }, 
+                    { selected: @policy.status }, { class: "form-select", id: "status" } %>
+                <%= form.label :status, "Status", for: "status" %>
+              </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <div class="form-floating">
+                <%= form.number_field :valor, step: :any, class: "form-control", placeholder: "0.00", id: "valor" %>
+                <%= form.label :valor, "Valor Segurado", for: "valor" %>
+              </div>
+              <div class="form-text">
+                <i class="bi bi-info-circle me-1"></i>Valor em reais
+              </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <div class="form-floating">
+                <%= form.number_field :premio, step: :any, class: "form-control", placeholder: "0.00", id: "premio" %>
+                <%= form.label :premio, "Prêmio", for: "premio" %>
+              </div>
+              <div class="form-text">
+                <i class="bi bi-info-circle me-1"></i>Valor em reais
+              </div>
+            </div>
+          </div>
+
+          <!-- Coverage Type -->
+          <div class="mb-4">
+            <div class="form-floating">
+              <%= form.text_field :tipo_cobertura, class: "form-control", placeholder: "Ex: Seguro Auto, Seguro Residencial, etc.", id: "tipo_cobertura" %>
+              <%= form.label :tipo_cobertura, "Tipo de Cobertura", for: "tipo_cobertura" %>
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle me-1"></i>Descreva o tipo de cobertura da apólice
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+            <%= link_to policy_path(@policy), class: "btn btn-outline-secondary" do %>
+              <i class="bi bi-x-circle me-2"></i>Cancelar
+            <% end %>
+            <%= form.submit "Atualizar Apólice", class: "btn btn-warning btn-lg" do %>
+              <i class="bi bi-check-circle me-2"></i>Atualizar Apólice
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Help -->
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="bi bi-question-circle me-2"></i>Dicas
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <div class="d-flex align-items-start">
+            <i class="bi bi-lightbulb text-warning me-2 mt-1"></i>
+            <div>
+              <h6 class="mb-1">Número da Apólice</h6>
+              <small class="text-muted">O número deve conter exatamente 12 dígitos numéricos.</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <div class="d-flex align-items-start">
+            <i class="bi bi-calendar text-info me-2 mt-1"></i>
+            <div>
+              <h6 class="mb-1">Período de Vigência</h6>
+              <small class="text-muted">Defina o período em que a apólice estará ativa.</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <div class="d-flex align-items-start">
+            <i class="bi bi-currency-dollar text-success me-2 mt-1"></i>
+            <div>
+              <h6 class="mb-1">Valores</h6>
+              <small class="text-muted">O valor segurado é o montante coberto pela apólice. O prêmio é o valor pago pelo cliente.</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="alert alert-warning border-0">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <small class="mb-0">As alterações serão salvas imediatamente após clicar em "Atualizar Apólice".</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+  color: #0d6efd;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.breadcrumb-item a {
+  color: #6c757d;
+}
+
+.breadcrumb-item a:hover {
+  color: #0d6efd;
+}
+
+.breadcrumb-item.active {
+  color: #495057;
+}
+</style>
